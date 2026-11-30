@@ -33,7 +33,7 @@ public abstract class ArvoreBinariaBase<T> implements IColecao<T>{
 
     @Override
     public String toString(){
-        return caminharEmOrdem();
+        return caminharEmNivel();
     }
 
 }

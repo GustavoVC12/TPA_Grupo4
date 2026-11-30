@@ -4,6 +4,7 @@ import Util.GeradorContatos;
 import arvorebinaria.ArvoreAVL;
 import colecao.IColecao;
 import dominio.*;
+import grafos.ui.MenuGrafo;
 import listaencadeada.ListaEncadeada;
 import arvorebinaria.ArvoreBinaria;
 
@@ -17,7 +18,9 @@ public class Main {
                     "1 - Lista Ordenada (Contatos)\n" +
                     "2 - Lista Não Ordenada (Contatos)\n" +
                     "3 - Árvore Binária (Contatos)\n" +
-                    "4 - Árvore Binária AVL (Contatos)");
+                    "4 - Árvore Binária AVL (Contatos)\n" +
+                    "5 - Grafo bidirecional (Rede de fibra óptica)\n\n" +
+                    "Sua escolha: ");
 
             if (estrutura == 1 || estrutura == 2) {
                 IColecao<Contato> lista = new ListaEncadeada<Contato>(new ComparadorContato(), estrutura == 1);
@@ -161,6 +164,7 @@ public class Main {
                                 System.out.println("Contato não encontrado. Nada foi removido.");
                             }
                             System.out.println("Tempo decorrido: " + resultado.getTempo() + "ms");
+                            break;
                         case 6:
                             Sistema.atualizarContatoArvore(arvore);
                             break;
@@ -253,6 +257,7 @@ public class Main {
                                 System.out.println("Contato não encontrado. Nada foi removido.");
                             }
                             System.out.println("Tempo decorrido: " + resultado.getTempo() + "ms");
+                            break;
                         case 6:
                             Sistema.atualizarContatoArvore(arvore);
                             break;
@@ -281,6 +286,10 @@ public class Main {
                     }
                 }
                 return;
+            }
+            else if (estrutura == 5) {
+                MenuGrafo menuGrafo = new MenuGrafo();
+                menuGrafo.exibir();
             }
             else {
                 System.out.println("Insira uma opção válida.");

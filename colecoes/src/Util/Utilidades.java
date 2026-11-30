@@ -64,6 +64,21 @@ public class Utilidades {
         }
     }
 
+    public static float lerFloat(String msg){
+        while(true){
+            try{
+                System.out.print(msg);
+                float valor = s.nextFloat();
+                s.nextLine();
+                return valor;
+            }
+            catch(InputMismatchException e){
+                System.out.println("Digite um número decimal válido.");
+                s.nextLine();
+            }
+        }
+    }
+
 
     public static void confirmar() {
         System.out.print("Confirmar [Enter] ");
